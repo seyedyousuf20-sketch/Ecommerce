@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITE | KINETIC ARCHIVE</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Plus+Jakarta+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+   
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --accent-black: #0a0a0a;
+            --accent-gold: #d4af37;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --font-head: 'Unbounded', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --accent-black: #f8f9fa;
+            --glass-bg: rgba(10, 10, 10, 0.9);
+            --glass-border: rgba(248, 249, 250, 0.1);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-primary);
+            color: var(--accent-black);
+            overflow-x: hidden;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Fixed Navigation for Mobile & Desktop */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 2000;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .nav-logo, .nav-icons {
+            pointer-events: auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .nav-logo { font-family: var(--font-head); font-size: 1.2rem; }
+
+        /* Progress Bar */
+        #progressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-gold), #ff4d4d);
+            z-index: 3000;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Sections */
+        .museum-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0;
+        }
+
+        /* Kinetic Typography - Responsive Size */
+        .kinetic-title {
+            font-family: var(--font-head);
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            line-height: 1;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        /* 3D Product Container - Fixed for Mobile */
+        .product-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            width: 100%;
+            aspect-ratio: 4/5;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 30px;
+        }
+
+        /* Hover only on Desktop */
+        @media (min-width: 992px) {
+            .product-card:hover { transform: rotateY(15deg) rotateX(5deg); }
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .btn-luxe {
+            background: var(--accent-black);
+            color: var(--bg-primary);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-head);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            width: fit-content;
+        }
+
+        .btn-luxe:hover {
+            transform: scale(1.05);
+            background: var(--accent-gold);
+            color: white;
+        }
+
+        /* Footer end-text responsive */
+        .footer-text {
+            font-family: var(--font-head);
+            font-size: clamp(3rem, 15vw, 12rem);
+            opacity: 0.1;
+            line-height: 0.8;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .museum-section { text-align: center; padding: 60px 0; }
+            .btn-luxe { margin: 0 auto; display: block; }
+            .kinetic-title { margin-top: 2rem; }
+            .nav-logo span { display: none; } /* Hide archive text on tiny screens */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progressBar"></div>
+
+    <nav class="top-nav">
+        <div class="nav-logo">
+            ELITE <span class="fw-light" style="font-size: 0.7rem;">ARCHIVE</span>
+        </div>
+        <div class="nav-icons">
+            <i class="fas fa-moon me-3" onclick="toggleTheme()" style="cursor:pointer"></i>
+            <i class="fas fa-bars-staggered" data-bs-toggle="offcanvas" data-bs-target="#menu" style="cursor:pointer"></i>
+        </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-end" id="menu">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="fw-bold mb-0">NAVIGATION</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="d-flex flex-column gap-4 mt-4">
+                <a href="#" class="text-dark text-decoration-none h4 fw-bold">01. OBJECTS</a>
+                <a href="#" class="text-dark text-decoration-none h4 fw-bold">02. LABORATORY</a>
+                <a href="#" class="text-dark text-decoration-none h4 fw-bold">03. MANIFESTO</a>
+                <hr>
+                <div class="small opacity-50">PRESS 'T' TO TOGGLE DARK MODE</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="museum-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 order-2 order-lg-1" data-aos="fade-right">
+                    <h2 class="kinetic-title">Object<br>001.</h2>
+                    <p class="lead mb-4 opacity-75">Reinforced titanium footwear. Engineered for the extreme, styled for the city. Performance meets luxury.</p>
+                    <button class="btn-luxe">ACQUIRE / ₹22,000</button>
+                </div>
+                <div class="col-lg-6 order-1 order-lg-2" data-aos="zoom-in">
+                    <div class="product-container">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800" alt="Shoe">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="museum-section bg-light" style="background-color: var(--bg-secondary) !important;">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="zoom-in">
+                    <div class="product-container">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800" alt="Headphones">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h2 class="kinetic-title">Object<br>002.</h2>
+                    <p class="lead mb-4 opacity-75">Neural-link audio isolation. Experience silence through adaptive frequency modulation.</p>
+                    <button class="btn-luxe">ACQUIRE / ₹35,500</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-5 overflow-hidden">
+        <div class="container text-center py-5">
+            <div class="footer-text mb-4" data-aos="fade-up">KINETIC</div>
+            <p class="opacity-50">© 2026 ELITE LABS | SYSTEM_OPERATIONAL</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Init Animations
+        AOS.init({ duration: 1000, once: false });
+
+        // Scroll Progress
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        };
+
+        // Dark Mode Toggle
+        function toggleTheme() {
+            const body = document.body;
+            body.dataset.theme = body.dataset.theme === 'dark' ? '' : 'dark';
+            const icon = document.querySelector('.fa-moon');
+            icon.classList.toggle('fa-sun');
+        }
+
+        // Shortcut key
+        document.addEventListener('keydown', (e) => {
+            if (e.key.toLowerCase() === 't') toggleTheme();
+        });
+    </script>
+</body>
+</html>
